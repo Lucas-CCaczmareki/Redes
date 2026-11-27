@@ -3,7 +3,7 @@ set -e
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-# configuração do NAT da VM1
+# configuração do NAT da VM1 e do firewall
 sudo nft -c -f "$SCRIPT_DIR/configs/nftables.conf"
 sudo cp "$SCRIPT_DIR/configs/nftables.conf" /etc/nftables.conf
 sudo nft -f /etc/nftables.conf
