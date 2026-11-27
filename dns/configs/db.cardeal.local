@@ -1,0 +1,25 @@
+; time to live padrao 1h
+$TTL 3600
+
+; @ identifica o domínio da zona (cardeal.local.)
+@ IN SOA ns.cardeal.local. admin.cardeal.local. (
+	1	; Serial
+	3600	; Refresh
+	900	; Retry
+	604800	; Expire
+	3600	; Negative cache TTL
+)
+
+; Descrição dos registros DNS que associam um nome à uma determinada info
+
+; Identifica o servidor DNS autoritativo da zona
+@ IN NS ns.cardeal.local.
+
+; associa os nomes dos serviços ao endereço IPv4 da VM2
+ns	IN A 10.0.0.10
+www	IN A 10.0.0.10
+mail	IN A 10.0.0.10	; define q essa VM recebe os emails
+files	IN A 10.0.0.10	; facilita acesso ao samba
+
+; identifica o sv responsável pelo recebimento de emails
+@ IN MX 10 mail.cardeal.local.

@@ -1,0 +1,5 @@
+// declara a zona DNS administrada pelo servidor da Cardeal
+zone "cardeal.local" {
+	type master; // serviço autoritativo primário
+	file "/etc/bind/db.cardeal.local"; //indica o caminho do arquivo que vai ter os registros DNS dessa zona
+};

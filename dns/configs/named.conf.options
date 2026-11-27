@@ -1,0 +1,32 @@
+options {
+	// define o diretório de trablho do BIND.
+	directory "/var/cache/bind";
+
+	// habilita a resolução recursiva de consultas DNS
+	// permite q o servidor DNS atue também como resolvedor de nomes externos à LAN. (ex: google.com)
+	recursion yes;
+
+	// restringe o uso da resolução recursiva de nomes de domínio à rede interna e ao localhost
+	allow-recursion {
+		127.0.0.1;   // local host
+		10.0.0.0/24; // rede local cardeal
+	};
+	
+	// define pra quem o BIND (o prog do nosso DNS) vai encaminhar a recursao
+	// se a resposta ja n ta em cache
+	forwarders {
+		8.8.8.8;
+		1.1.1.1;
+	};
+
+	forward only; // utiliza EXCLUSIVAMENTE os forwarders na resolução de nomes externos
+
+	// permite validação criptográfica
+	dnssec-validation auto;
+	
+	// recebe consultas DNS pelo localhost e pelo IP da VM2
+	listen-on { 127.0.0.1; 10.0.0.10; };
+
+	// desabilita a recepção de consultas via IPv6; (a cardeal vai funcionar só em IPv4)
+	listen-on-v6 { none; };
+};
