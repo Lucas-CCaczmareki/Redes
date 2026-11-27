@@ -366,29 +366,5 @@ A comunicação HTTP entre a VM3 e a VM2 ocorre diretamente pela rede interna `c
 
 Como ambas pertencem à mesma sub-rede, os pacotes HTTP não precisam ser encaminhados pelo gateway da VM1.
 
-Não foi necessário alterar:
-
-- As regras de firewall da VM1.
-- As regras de NAT da VM1.
-- A configuração do DHCP.
-- Os registros do servidor DNS.
-- A configuração de resolução de nomes da VM3.
-
 O servidor Web funciona independentemente dos servidores de arquivos e de correio eletrônico, embora compartilhe a mesma máquina virtual.
 
-## 12. Estado da implementação
-
-- [x] Instalação do Apache2
-- [x] Validação da configuração padrão
-- [x] Criação da página institucional
-- [x] Configuração do Virtual Host
-- [x] Configuração da restrição de acesso à LAN
-- [x] Configuração dos logs
-- [x] Integração com o DNS
-- [x] Validação do acesso HTTP utilizando curl
-- [x] Validação do acesso pelo Firefox
-- [x] Validação da restrição de acesso
-- [x] Verificação dos logs
-- [ ] Validação da configuração após reinicialização
-- [ ] Validação do setup.sh em uma instalação limpa
-- [ ] Captura e análise dos pacotes HTTP no Wireshark
