@@ -13,3 +13,6 @@ Integrantes: Lucas Cavallin Caczmareki e Celina Gonçalves Lemos
 ## Conexão via ssh
 VM1: ssh -p 2222 gateway@127.0.0.1
 VM2: ssh -J gateway@127.0.0.1:2222 servidor@10.0.0.10
+
+## Samba
+* No gerenciador de arquivos: smb://files.cardeal.local/projetos

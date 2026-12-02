@@ -11,12 +11,12 @@ sudo adduser lucas
 sudo groupadd cardeal-arquivos
 sudo usermod -aG cardeal-arquivos celina
 sudo usermod -aG cardeal-arquivos lucas
-sudo smbpasswd -a celina
+sudo smbpasswd -a celina # cria as credenciais do Samba
 sudo smbpasswd -a lucas
 
 share=/srv/samba/projetos
-sudo install -d -o celina -g cardeal-arquivos -m 2750 "$share"
-sudo tee -a /etc/samba/smb.conf >/dev/null <<'SAMBA'
+sudo install -d -o celina -g cardeal-arquivos -m 2750 "$share" # cria a pasta compartilhada no caminho share, define celina como dono e que pertence ao grupo cardeal-arquivos
+sudo tee -a /etc/samba/smb.conf >/dev/null <<'SAMBA' #coloca no final do arquivo
 
 [projetos]
     path = /srv/samba/projetos
@@ -35,30 +35,30 @@ ca=/root/cardeal-ca
 cert=/etc/ssl/certs/mail.cardeal.local.crt
 key=/etc/ssl/private/mail.cardeal.local.key
 
-sudo install -d -m 0700 "$ca"
+sudo install -d -m 0700 "$ca" # cria a pasta com acesso exclusivo de root
 sudo openssl req -x509 -newkey rsa:2048 -noenc -sha256 -days 365 \
-  -keyout "$ca/ca.key" -out "$ca/ca.crt" \
+  -keyout "$ca/ca.key" -out "$ca/ca.crt" \ 
   -subj '/CN=Cardeal Laboratorio CA' \
   -addext 'basicConstraints=critical,CA:TRUE,pathlen:0' \
-  -addext 'keyUsage=critical,keyCertSign,cRLSign'
-sudo chmod 0600 "$ca/ca.key"
+  -addext 'keyUsage=critical,keyCertSign,cRLSign' # gera o certificado CA q dura 365 dias
+sudo chmod 0600 "$ca/ca.key" 
 
 sudo openssl req -new -newkey rsa:2048 -noenc -sha256 \
-  -keyout "$key" -out "$ca/mail.csr" -subj '/CN=mail.cardeal.local'
+  -keyout "$key" -out "$ca/mail.csr" -subj '/CN=mail.cardeal.local' # cria outra chave RSA e o pedido de assinatura do mail.csr pro mail.cardeal.local
 sudo chmod 0600 "$key"
 
-sudo tee "$ca/mail.ext" >/dev/null <<'TLS'
+sudo tee "$ca/mail.ext" >/dev/null <<'TLS' # grava as extenções do certificado no servidor | inclui mail.cardeal.local e 10.0.0.1 como identidades aceitas
 basicConstraints=critical,CA:FALSE
 keyUsage=critical,digitalSignature,keyEncipherment
 extendedKeyUsage=serverAuth
-subjectAltName=DNS:mail.cardeal.local,IP:10.0.0.10
+subjectAltName=DNS:mail.cardeal.local,IP:10.0.0.10 
 TLS
 
 sudo openssl x509 -req -sha256 -days 180 -in "$ca/mail.csr" \
   -CA "$ca/ca.crt" -CAkey "$ca/ca.key" -CAcreateserial \
-  -extfile "$ca/mail.ext" -out "$cert"
+  -extfile "$ca/mail.ext" -out "$cert" # assina o pedido do certificado
 
-sudo install -o root -g cardeal-arquivos -m 0640 "$ca/ca.crt" "$share/cardeal-ca.crt"
+sudo install -o root -g cardeal-arquivos -m 0640 "$ca/ca.crt" "$share/cardeal-ca.crt" # coloca a cópia do certificado no Samba pra q seja usado na vm3 
 
 # a porta 25 recebe mensagens locais, a 587 exige TLS e login
 sudo postconf -e \
@@ -112,6 +112,13 @@ service auth {
   }
 }
 DOVECOT
+# listen e protocols: atende no localhost e no ipv4
+# mai_location: le no msm diretório que o postfix entrega
+# auth_mechanisms: usa os meios de autenticação do linux, usuer e senha que foram estabelecidas em contas linux
+# disable_plaintext_auth e ssl: proteção pra autenticação
+# cert e key: referenciam o par usado pelo postfix
+# port_0 e port_993: desabilita o 143 e ativa o TLS na 993
+# unix_listener: cria socket local que pode ser acessado pelo postfix
 
 sudo systemctl enable smbd dovecot postfix
 sudo systemctl restart smbd dovecot
