@@ -1,7 +1,10 @@
+# Isso é aplicado ao Netplan
+# configuração da interface LAN do gateway (IP FIXO)
 network:
   version: 2
   ethernets:
+    # conecta na interface de rede usada pela LAN
     enp0s8:
-      dhcp4: false
+      dhcp4: false # desativa o DHCP pra permitir ip fixo
       addresses:
-        - 10.0.0.1/24
+        - 10.0.0.1/24 # atribui o endereço de ip pra essa máquina

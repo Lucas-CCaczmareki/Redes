@@ -1,3 +1,4 @@
+; Esse é o arquivo do banco de dados
 ; time to live padrao 1h
 $TTL 3600
 
